@@ -1,0 +1,90 @@
+<div class="card">
+   <div class="flex justify-between items-center">
+      <div>
+         <h3 style="margin: 0;">Base de conocimiento</h3>
+      </div>
+      <p-button label="Volver" icon="pi pi-arrow-left" severity="secondary" (onClick)="volver()"></p-button>
+   </div>
+</div>
+
+<div class="card">
+   <p-tabs [value]="tabActivo()" (valueChange)="tabActivo.set(+$event)">
+      <p-tablist>
+         <p-tab [value]="0">
+            <i class="pi pi-server mr-2"></i>PHP Backend
+         </p-tab>
+         <p-tab [value]="1">
+            <i class="pi pi-bolt mr-2"></i>NestJS Backend
+         </p-tab>
+         <p-tab [value]="2">
+            <i class="pi pi-microchip-ai mr-2"></i>IA, MCPs y OpenSpec
+         </p-tab>
+      </p-tablist>
+
+      <!-- Tab PHP -->
+      <p-tabpanel [value]="0">
+         <div class="mt-4">
+            <h4 style="text-align: center;" class="text-xl font-semibold text-surface-900 dark:text-surface-0 mb-4">10 datos sobre PHP</h4>
+            <p-accordion [multiple]="true">
+               @for (dato of datosPhp; track dato.titulo; let i = $index) {
+                  <p-accordion-panel [value]="i.toString()">
+                     <p-accordion-header>
+                        <span class="font-semibold text-primary mr-2">{{ i + 1 }}.</span>
+                        {{ dato.titulo }}
+                     </p-accordion-header>
+                     <p-accordion-content>
+                        <p class="text-surface-600 dark:text-surface-400 leading-relaxed">
+                           {{ dato.detalle }}
+                        </p>
+                     </p-accordion-content>
+                  </p-accordion-panel>
+               }
+            </p-accordion>
+         </div>
+      </p-tabpanel>
+
+      <!-- Tab NestJS -->
+      <p-tabpanel [value]="1">
+         <div class="mt-4">
+            <h4 style="text-align: center;" class="text-xl font-semibold text-surface-900 dark:text-surface-0 mb-4">10 datos sobre NestJS</h4>
+            <p-accordion [multiple]="true">
+               @for (dato of datosNest; track dato.titulo; let i = $index) {
+                  <p-accordion-panel [value]="i.toString()">
+                     <p-accordion-header>
+                        <span class="font-semibold text-primary mr-2">{{ i + 1 }}.</span>
+                        {{ dato.titulo }}
+                     </p-accordion-header>
+                     <p-accordion-content>
+                        <p class="text-surface-600 dark:text-surface-400 leading-relaxed">
+                           {{ dato.detalle }}
+                        </p>
+                     </p-accordion-content>
+                  </p-accordion-panel>
+               }
+            </p-accordion>
+         </div>
+      </p-tabpanel>
+
+      <!-- Tab IA -->
+      <p-tabpanel [value]="2">
+         <div class="mt-4">
+            <h4 style="text-align: center;" class="text-xl font-semibold text-surface-900 dark:text-surface-0 mb-4">10 consejos sobre IA, MCPs y OpenSpec</h4>
+            <p-accordion [multiple]="true">
+               @for (dato of datosIA; track dato.titulo; let i = $index) {
+                  <p-accordion-panel [value]="i.toString()">
+                     <p-accordion-header>
+                        <span class="font-semibold text-primary mr-2">{{ i + 1 }}.</span>
+                        {{ dato.titulo }}
+                     </p-accordion-header>
+                     <p-accordion-content>
+                        <p class="text-surface-600 dark:text-surface-400 leading-relaxed">
+                           {{ dato.detalle }}
+                        </p>
+                     </p-accordion-content>
+                  </p-accordion-panel>
+               }
+            </p-accordion>
+         </div>
+      </p-tabpanel>
+   </p-tabs>
+</div>

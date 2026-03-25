@@ -1,0 +1,171 @@
+/* You can add global styles to this file, and also import other style files */
+@use './tailwind.css';
+@use './assets/layout/layout.scss';
+@use 'primeicons/primeicons.css';
+@use './assets/demo/demo.scss';
+
+/***  barra de desplazamiento fina ***/
+/* Para navegadores basados en WebKit (Chrome, Safari, Edge) */
+/* Para Firefox */
+//  * {
+//    scrollbar-width: thin;
+//    scrollbar-color: #888 transparent;
+//  }
+
+::-webkit-scrollbar {
+   width: 0.5em;
+}
+
+::-webkit-scrollbar-thumb {
+   background-color: #ddd;
+   border-radius: 5px;
+}
+
+.app-dark ::-webkit-scrollbar-thumb {
+   background-color: #555;
+}
+/*** fin barra de desplazamiento ***/
+
+/*** SOLUCION COLUMNAS CONGELADAS - PRIMENG 19 *** OJO EN FUTUROS PROYECTOS CON LAS FROZENCOLUMN ***/
+.p-datatable-frozen-column {
+  position: sticky !important;
+  z-index: 1 !important;
+  background: inherit !important;
+}
+
+/* HEADERS de columnas congeladas - Z-index más alto para que no se solapen */
+.p-datatable-thead .p-datatable-frozen-column {
+  z-index: 3 !important;
+  background: inherit !important;
+//   box-shadow: 2px 0 4px rgba(0,0,0,0.1) !important;
+  box-shadow: 7px 2px 10px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* Headers de columnas congeladas a la derecha */
+.p-datatable-thead .p-datatable-frozen-column:not(.p-datatable-frozen-column-left) {
+//   box-shadow: -2px 0 4px rgba(0,0,0,0.1) !important;
+  box-shadow: -7px 2px 10px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* Columnas congeladas a la izquierda */
+.p-datatable-frozen-column-left {
+  left: 0px !important;
+  box-shadow: 7px 2px 10px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* Columnas congeladas a la derecha - Ajuste para cubrir completamente */
+.p-datatable-frozen-column:not(.p-datatable-frozen-column-left) {
+  right: -2px !important; /* Mover 2px más a la derecha para cubrir píxeles visibles */
+  box-shadow: -7px 2px 10px 0px rgba(0, 0, 0, 0.5);
+}
+
+/* Asegurar que el contenedor de scroll funcione */
+.p-datatable .p-datatable-scrollable-wrapper {
+  position: relative !important;
+}
+
+.p-datatable .p-datatable-scrollable-table {
+  position: relative !important;
+}
+
+.p-datatable-thead .p-datatable-frozen-column {
+  background-color: var(--p-datatable-header-background, #f8f9fa) !important;
+}
+/*** FIN SOLUCION COLUMNAS CONGELADAS ***/
+
+/*** Para los swal alerts de SweetAlert2 ***/
+.app-dark.swal2-shown .swal2-popup {
+   background-color: #0d3a58;
+   color: #ffffff;
+}
+
+
+
+/*** Para los container de las instrucciones del sidebar ***/
+.instrucciones-container {
+   padding: 1rem;
+   font-size: 0.9rem;
+}
+
+.instrucciones-container h4 {
+   margin-top: 0;
+   text-align: center;
+   margin-bottom: 1rem;
+}
+
+.instrucciones-container h5 {
+   margin-top: 1.5rem;
+   margin-bottom: 0.5rem;
+   border-bottom: 1px solid #eee;
+   padding-bottom: 0.25rem;
+   font-weight: 400;
+}
+
+.instrucciones-container h6 {
+   margin-top: 1.5rem;
+   margin-bottom: 0.5rem;
+   border-bottom: 1px solid #eee;
+   padding-bottom: 0.25rem;
+   font-weight: 600;
+}
+
+.instrucciones-container .titulo-instrucciones {
+   border-bottom: none;
+   padding-bottom: 5px;
+   font-weight: 600;
+}
+
+.instrucciones-container h5 i {
+   // Estilo para los iconos, en 0.4 para que no mueva texto de profesional
+   margin-right: 0.4em;
+}
+
+.instrucciones-container h6 i {
+   // Estilo para los iconos, en 0.4 para que no mueva texto de profesional
+   margin-right: 0.4em;
+}
+
+.instrucciones-container ul {
+   list-style-type: disc;
+   padding-left: 20px;
+}
+
+.instrucciones-container li {
+   margin-bottom: 0.5em;
+}
+
+/*** FIN instrucciones sidebar ***/
+
+/*** CAMBIO DE COLOR PAGINATOR ***/
+.p-paginator-page-selected {
+   background-color: var(--surface-hover, #3d4147) !important;
+   color: var(--text-color, #ffffff) !important;
+}
+
+.app-dark .p-paginator-page-selected {
+   background-color: #3d4147 !important;
+   color: #ffffff !important;
+}
+/*** FIN PAGINATOR COLOR OVERRIDE ***/
+
+/*** TOAST SUCCESS COLOR OVERRIDE - Change from green to gray ***/
+.p-toast-message.p-toast-message-success {
+   background-color: transparent !important;
+   border-color: #3d4147 !important;
+}
+
+.p-toast-message.p-toast-message-success .p-toast-message-content {
+   border-left-color: #3d4147 !important;
+}
+
+.p-toast-message.p-toast-message-success .p-toast-icon {
+   color: #ffffff !important;
+}
+
+.app-dark .p-toast-message.p-toast-message-success {
+   background-color: transparent !important;
+   border-color: #3d4147 !important;
+   color: #ffffff !important;
+}
+/*** FIN TOAST SUCCESS COLOR OVERRIDE ***/
+

@@ -1,0 +1,121 @@
+@if (cargando()) {
+<app-skeleton-lista></app-skeleton-lista>
+} @else {
+
+<!-- Titulo del listado de usuarios -->
+<div class="card">
+   <div class="flex justify-between items-center">
+      <div>
+         <h3 style="margin: 0;">Usuarios</h3>
+         <p class="text-sm text-muted-foreground mt-1">Total de registros: {{ usuarios().length }}</p>
+      </div>
+      <p-button label="Volver" icon="pi pi-arrow-left" severity="secondary" (onClick)="volver()"></p-button>
+   </div>
+</div>
+
+<div class="card">
+   <p-table #table [value]="usuarios()" dataKey="id" [paginator]="true" [rows]="10"
+      [tableStyle]="{ 'min-width': '40rem' }" [rowsPerPageOptions]="[5, 10, 15, 20]"
+      [globalFilterFields]="['codigo', 'nombre', 'departamento']" [stripedRows]="true" [scrollable]="true"
+      scrollHeight="flex" styleClass="mt-4">
+
+      <ng-template #caption>
+         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 w-full gap-3">
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+               <p-iconfield iconPosition="left" class="flex-1 sm:flex-none">
+                  <p-inputicon>
+                     <i class="pi pi-search"></i>
+                  </p-inputicon>
+                  <input pInputText type="text" (input)="onGlobalFilter(table, $event)"
+                     placeholder="Buscar" class="w-full sm:w-auto" />
+               </p-iconfield>
+            </div>
+
+            <!-- Botón nuevo usuario -->
+            <div class="flex gap-4 w-full sm:w-auto">
+               <p-button icon="pi pi-plus" label="Nuevo usuario" severity="success" size="small"
+                  class="whitespace-nowrap w-full sm:w-auto" (onClick)="nuevoUsuario()" />
+            </div>
+         </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+         <tr>
+            <th pSortableColumn="codigo" class="whitespace-nowrap">Código <p-sortIcon field="codigo" /></th>
+            <th pSortableColumn="nombre" class="whitespace-nowrap">Nombre <p-sortIcon field="nombre" /></th>
+            <th pSortableColumn="departamento" class="whitespace-nowrap">Departamento <p-sortIcon field="departamento" /></th>
+            <th class="text-center whitespace-nowrap">Estado</th>
+            <th class="whitespace-nowrap" style="text-align: right; padding-right: 2.1rem;">Acciones</th>
+         </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-usuario>
+         <tr>
+            <td class="whitespace-nowrap">
+               <span class="font-semibold text-primary">{{ usuario.codigo }}</span>
+            </td>
+            <td class="whitespace-nowrap">{{ usuario.nombre }}</td>
+            <td class="whitespace-nowrap">{{ usuario.departamento }}</td>
+            <td class="text-center whitespace-nowrap">
+               <p-inputSwitch
+                  [ngModel]="usuario.activo"
+                  (onChange)="cambiarEstado(usuario, $event)"
+                  [trueValue]="1"
+                  [falseValue]="0">
+               </p-inputSwitch>
+            </td>
+            <td class="whitespace-nowrap" style="text-align: right;">
+               <p-button
+                  icon="pi pi-pencil"
+                  pTooltip="Editar usuario"
+                  tooltipPosition="top"
+                  (onClick)="editarUsuario(usuario)"
+                  [style]="{'background-color': '#F5A627', 'border-color': '#F5A627'}"
+                  class="mr-2">
+               </p-button>
+               <p-button
+                  icon="pi pi-trash"
+                  severity="danger"
+                  pTooltip="Eliminar usuario"
+                  tooltipPosition="top"
+                  (onClick)="borrarUsuario(usuario)"
+                  class="mr-2">
+               </p-button>
+            </td>
+         </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+         <tr>
+            <td colspan="5" class="text-center">
+               <div class="flex flex-col items-center justify-center">
+                  <div class="text-center max-w-md mx-auto py-10">
+                     <div class="mb-6">
+                        <i class="pi pi-users text-6xl opacity-50"></i>
+                     </div>
+                     <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                        No hay usuarios para mostrar
+                     </h3>
+                     <p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+                        No hay ningún usuario registrado, o ninguno que cumpla con tus filtros activos.
+                     </p>
+                  </div>
+               </div>
+            </td>
+         </tr>
+      </ng-template>
+
+      <ng-template pTemplate="summary">
+         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center -mt-9 gap-2">
+            <span class="text-sm font-medium">Total de registros: {{ usuarios().length }}</span>
+         </div>
+      </ng-template>
+   </p-table>
+</div>
+}
+
+<!-- Toast para mensajes -->
+<p-toast position="top-center" />
+
+<!-- Diálogo de confirmación -->
+<p-confirmDialog />

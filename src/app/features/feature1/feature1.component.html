@@ -1,0 +1,233 @@
+<div class="card">
+   <!-- Titulo -->
+   <div class="flex justify-between items-center">
+      <div>
+         <h3 style="margin: 0;">Formulario de usuario</h3>
+      </div>
+      <p-button label="Volver" icon="pi pi-arrow-left" severity="secondary" (onClick)="volver()"
+         [disabled]="guardando()">
+      </p-button>
+   </div>
+</div>
+
+<div class="card">
+   <form [formGroup]="form" (ngSubmit)="guardar()" class="space-y-6">
+
+      <!-- Sección: Datos Personales -->
+      <div class="pb-4 mb-4">
+         <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">
+            Datos personales
+         </h3>
+
+         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- Código (readonly) -->
+            <div class="field">
+               <label for="codigo" class="block mb-2 font-semibold">
+                  Código
+               </label>
+               <input pInputText id="codigo" formControlName="codigo" class="w-full" readonly />
+               <small class="block mt-1 text-gray-500">
+                  <i class="pi pi-info-circle"></i>
+                  Código autonumérico generado por el sistema
+               </small>
+            </div>
+
+            <!-- Nombre -->
+            <div class="field">
+               <label for="nombre" class="block mb-2 font-semibold">
+                  Nombre <span class="text-red-500">*</span>
+               </label>
+               <input pInputText id="nombre" formControlName="nombre" placeholder="Ej: Ana" class="w-full"
+                  [class.ng-invalid]="esInvalido('nombre')" [class.ng-dirty]="esInvalido('nombre')" />
+               @if (esInvalido('nombre')) {
+               <small class="block mt-1 text-red-500">
+                  {{ obtenerError('nombre') }}
+               </small>
+               }
+            </div>
+
+            <!-- Apellidos -->
+            <div class="field">
+               <label for="apellidos" class="block mb-2 font-semibold">
+                  Apellidos <span class="text-red-500">*</span>
+               </label>
+               <input pInputText id="apellidos" formControlName="apellidos" placeholder="Ej: García López"
+                  class="w-full" [class.ng-invalid]="esInvalido('apellidos')"
+                  [class.ng-dirty]="esInvalido('apellidos')" />
+               @if (esInvalido('apellidos')) {
+               <small class="block mt-1 text-red-500">
+                  {{ obtenerError('apellidos') }}
+               </small>
+               }
+            </div>
+
+            <!-- Departamento (dropdown) -->
+            <div class="field">
+               <label for="departamento" class="block mb-2 font-semibold">
+                  Departamento <span class="text-red-500">*</span>
+               </label>
+               <p-select [options]="departamentos" formControlName="departamento" optionLabel="label"
+                  optionValue="value" placeholder="Seleccione un departamento" [showClear]="true" styleClass="w-full"
+                  [class.ng-invalid]="esInvalido('departamento')" [class.ng-dirty]="esInvalido('departamento')">
+               </p-select>
+               @if (esInvalido('departamento')) {
+               <small class="block mt-1 text-red-500">
+                  {{ obtenerError('departamento') }}
+               </small>
+               }
+            </div>
+
+         </div>
+      </div>
+
+      <!-- Sección: Dirección -->
+      <div class="pb-4 mb-4">
+         <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">
+            Dirección
+         </h3>
+
+         <div class="grid grid-cols-1 gap-4">
+
+            <!-- Dirección completa -->
+            <div class="field">
+               <label for="direccion" class="block mb-2 font-semibold">
+                  Dirección
+               </label>
+               <input pInputText id="direccion" formControlName="direccion" placeholder="Ej: Calle Ejemplo, 123"
+                  class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+               <!-- Población -->
+               <div class="field">
+                  <label for="poblacion" class="block mb-2 font-semibold">
+                     Población
+                  </label>
+                  <input pInputText id="poblacion" formControlName="poblacion" placeholder="Ej: Madrid"
+                     class="w-full" />
+               </div>
+
+               <!-- Provincia -->
+               <div class="field">
+                  <label for="provincia" class="block mb-2 font-semibold">
+                     Provincia
+                  </label>
+                  <input pInputText id="provincia" formControlName="provincia" placeholder="Ej: Madrid"
+                     class="w-full" />
+               </div>
+
+               <!-- CP -->
+               <div class="field">
+                  <label for="codpostal" class="block mb-2 font-semibold">
+                     Código postal
+                  </label>
+                  <input pInputText id="codpostal" formControlName="codpostal" placeholder="Ej: 28001" class="w-full"
+                     [class.ng-invalid]="esInvalido('codpostal')" [class.ng-dirty]="esInvalido('codpostal')" />
+                  @if (esInvalido('codpostal')) {
+                  <small class="block mt-1 text-red-500">
+                     {{ obtenerError('codpostal') }}
+                  </small>
+                  }
+               </div>
+
+            </div>
+         </div>
+      </div>
+
+      <!-- Sección: Contacto -->
+      <div class="pb-4 mb-4">
+         <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">
+            Datos de contacto
+         </h3>
+
+         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- Teléfono -->
+            <div class="field">
+               <label for="telefono" class="block mb-2 font-semibold">
+                  Teléfono
+               </label>
+               <input pInputText id="telefono" formControlName="telefono" placeholder="Ej: 912345678" class="w-full"
+                  [class.ng-invalid]="esInvalido('telefono')" [class.ng-dirty]="esInvalido('telefono')" />
+               @if (esInvalido('telefono')) {
+               <small class="block mt-1 text-red-500">
+                  {{ obtenerError('telefono') }}
+               </small>
+               }
+            </div>
+
+            <!-- Email -->
+            <div class="field">
+               <label for="email" class="block mb-2 font-semibold">
+                  Email
+               </label>
+               <input pInputText id="email" formControlName="email" type="email" placeholder="Ej: usuario@ejemplo.com"
+                  class="w-full" [class.ng-invalid]="esInvalido('email')" [class.ng-dirty]="esInvalido('email')" />
+               @if (esInvalido('email')) {
+               <small class="block mt-1 text-red-500">
+                  {{ obtenerError('email') }}
+               </small>
+               }
+            </div>
+
+         </div>
+      </div>
+
+      <!-- Sección: Configuración -->
+      <div class="pb-4 mb-4">
+         <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">
+            Configuración
+         </h3>
+
+         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <!-- Rol -->
+            <div class="field">
+               <label for="rol" class="block mb-2 font-semibold">
+                  Rol <span class="text-red-500">*</span>
+               </label>
+               <p-select [options]="roles" formControlName="rol" optionLabel="label" optionValue="value"
+                  placeholder="Seleccione un rol" [showClear]="false" styleClass="w-full">
+               </p-select>
+               @if (esInvalido('rol')) {
+               <small class="block mt-1 text-red-500">
+                  {{ obtenerError('rol') }}
+               </small>
+               }
+               <small class="block mt-1 text-gray-500">
+                  <i class="pi pi-info-circle"></i>
+                  Determina los permisos del usuario en el sistema
+               </small>
+            </div>
+
+            <!-- Estado -->
+            <div class="field">
+               <label class="block mb-2 font-semibold">
+                  Estado del usuario
+               </label>
+               <p-selectbutton [options]="opcionesEstado" formControlName="activo" optionLabel="label"
+                  optionValue="value" [allowEmpty]="false" styleClass="w-full">
+               </p-selectbutton>
+            </div>
+
+         </div>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="flex justify-end gap-3 pt-4">
+         <p-button type="submit" label="Guardar" icon="pi pi-check" severity="success" [loading]="guardando()"
+            [disabled]="form.invalid || guardando()">
+         </p-button>
+
+         <p-button type="button" label="Cancelar" icon="pi pi-times" severity="secondary" (onClick)="volver()"
+            [disabled]="guardando()">
+         </p-button>
+      </div>
+
+   </form>
+</div>
+
+<!-- Toast para mensajes -->
+<p-toast position="top-center" />

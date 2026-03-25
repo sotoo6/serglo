@@ -1,0 +1,38 @@
+<div class=""
+   style="border-radius: 56px; padding: 0.3rem; background: linear-gradient(180deg, var(--p-primary-color) 10%, transparent 30%)">
+   <div class="w-full pt-10 pb-20 px-8 sm:px-20" style="border-radius: 53px; background: var(--p-content-background)">
+      <div class="text-center mb-8">
+         <img [src]="layoutService.isDarkTheme() ? './assets/imgs/logo-serglo-dark.png' : './assets/imgs/logo-serglo-light.png'" alt="Serglo" class="w-32 shrink-0 place-self-center mb-5" />
+         <div class="color: var(--p-text-color) text-3xl font-medium mb-4">¡Bienvenido!</div>
+         <span class="color: var(--p-text-color) font-medium">Introduzca credenciales de acceso para continuar</span>
+      </div>
+
+      <div>
+         <label for="usuario" class="block color: var(--p-text-color) text-xl font-medium mb-2">Usuario</label>
+         <input pInputText id="usuario" type="text" placeholder="Su usuario de acceso" class="w-full mb-8"
+            [(ngModel)]="usuario" />
+
+         <label for="password" class="block color: var(--p-text-color) font-medium text-xl mb-2">Contraseña</label>
+         <p-password id="password" [(ngModel)]="password" placeholder="Su contraseña" [toggleMask]="true"
+            styleClass="mb-4" [fluid]="true" [feedback]="false"></p-password>
+
+         <div class="flex items-center justify-between mt-2 mb-8 gap-8">
+            <div class="flex items-center">
+               <p-checkbox [(ngModel)]="checked" id="rememberme1" binary class="mr-2"></p-checkbox>
+               <label for="rememberme1">Recuérdame en este dispositivo</label>
+            </div>
+            <!-- <a [routerLink]="['/auth/recuperar']" class="font-medium no-underline ml-2 text-right cursor-pointer text-primary">¿Has olvidado tu contraseña?</a> -->
+
+         </div>
+         <p-button [label]="logueando() ? 'Accediendo...' : 'Acceder'" styleClass="w-full" (click)="login()"
+            [disabled]="!usuario || !password || logueando()" [loading]="logueando()"></p-button>
+
+         <!-- Footer discreto -->
+         <div class="text-center mt-8 text-xs color: var(--p-text-color)">
+            Serglo {{version}} by <span class="text-current me-2">🚀</span><a href="https://emerxente.es" target="_blank" rel="noopener noreferrer" class="font-medium hover:text-red-300 text-red-400 -ml-1">Emerxente</a>
+            <br class="sm:hidden">
+            <span class="hidden sm:inline"> - </span>© {{currentYear}}
+         </div>
+      </div>
+   </div>
+</div>

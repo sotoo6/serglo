@@ -1,0 +1,37 @@
+<div class="card">
+   <div class="flex justify-between items-center">
+      <div>
+         <h3 style="margin: 0;">Gráficas de usuarios</h3>
+      </div>
+      <p-button label="Volver" icon="pi pi-arrow-left" severity="secondary" (onClick)="volver()"></p-button>
+   </div>
+</div>
+
+<!-- Gráfica 1: Barras - Usuarios por departamento (ancho completo) -->
+<div class="card">
+   <h4 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">
+      Usuarios por departamento
+   </h4>
+   <div echarts [options]="graficaBarras()" style="height: 350px;"></div>
+</div>
+
+<!-- Gráficas 2 y 3 en dos columnas con misma altura -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: stretch;">
+
+   <!-- Gráfica 2: Pie - Distribución por departamento -->
+   <div class="card" style="margin-bottom: 0;">
+      <h4 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">
+         Distribución por departamento
+      </h4>
+      <div echarts [options]="graficaPie()" style="height: 380px;"></div>
+   </div>
+
+   <!-- Gráfica 3: Doughnut - Estado de usuarios -->
+   <div class="card" style="margin-bottom: 0;">
+      <h4 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">
+         Estado de usuarios
+      </h4>
+      <div echarts [options]="graficaDoughnut()" style="height: 380px;"></div>
+   </div>
+
+</div>

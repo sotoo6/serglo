@@ -1,0 +1,88 @@
+<div class="card">
+   <div class="flex justify-between items-center">
+      <div>
+         <h3 style="margin: 0;">Consejos Angular</h3>
+      </div>
+      <p-button label="Volver" icon="pi pi-arrow-left" severity="secondary" (onClick)="volver()"></p-button>
+   </div>
+</div>
+
+<div class="card">
+   <p-table #table [value]="consejos()" dataKey="id" [paginator]="true" [rows]="10"
+      [tableStyle]="{ 'min-width': '50rem' }" [rowsPerPageOptions]="[10, 15, 20, 25]"
+      [globalFilterFields]="['consejo', 'codigo']" [stripedRows]="true" [scrollable]="true"
+      scrollHeight="flex" styleClass="mt-4">
+
+      <ng-template #caption>
+         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-3 w-full gap-3">
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+               <p-iconfield iconPosition="left" class="flex-1 sm:flex-none">
+                  <p-inputicon>
+                     <i class="pi pi-search"></i>
+                  </p-inputicon>
+                  <input pInputText type="text" (input)="onGlobalFilter(table, $event)"
+                     placeholder="Buscar consejo o código..." class="w-full sm:w-auto" />
+               </p-iconfield>
+            </div>
+            <span class="text-sm text-surface-600 dark:text-surface-400">
+               <i class="pi pi-check-circle text-green-500 mr-1"></i>
+               {{ contarAprendidos() }} de {{ consejos().length }} aprendidos
+            </span>
+         </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+         <tr>
+            <th style="width: 3rem;" class="text-center whitespace-nowrap">#</th>
+            <th pSortableColumn="consejo" style="width: 30%;" class="whitespace-nowrap">Consejo <p-sortIcon field="consejo" /></th>
+            <th class="whitespace-nowrap">Código</th>
+            <th style="width: 7rem;" class="text-center whitespace-nowrap">Aprendido</th>
+         </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-tip let-i="rowIndex">
+         <tr>
+            <td class="text-center">
+               <span class="font-semibold text-primary">{{ tip.id }}</span>
+            </td>
+            <td>
+               <span class="font-semibold">{{ tip.consejo }}</span>
+            </td>
+            <td>
+               <pre class="codigo-snippet">{{ tip.codigo }}</pre>
+            </td>
+            <td class="text-center">
+               <p-inputSwitch
+                  [ngModel]="tip.aprendido"
+                  (onChange)="toggleAprendido(tip, $event)"
+                  [trueValue]="1"
+                  [falseValue]="0">
+               </p-inputSwitch>
+            </td>
+         </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+         <tr>
+            <td colspan="4" class="text-center">
+               <div class="text-center max-w-md mx-auto py-10">
+                  <div class="mb-6">
+                     <i class="pi pi-book text-6xl opacity-50"></i>
+                  </div>
+                  <h3 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                     No hay consejos que coincidan
+                  </h3>
+               </div>
+            </td>
+         </tr>
+      </ng-template>
+
+      <ng-template pTemplate="summary">
+         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center -mt-9 gap-2">
+            <span class="text-sm font-medium">Total: {{ consejos().length }} consejos</span>
+         </div>
+      </ng-template>
+   </p-table>
+</div>
+
+<p-toast position="top-center" />
